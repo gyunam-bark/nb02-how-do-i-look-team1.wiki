@@ -1,3 +1,11 @@
 ## 목차
+
+### 프로젝트 관리
 1. [프로젝트 계획서](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B3%84%ED%9A%8D%EC%84%9C)
 2. [프로젝트 개발환경 설정](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EB%B0%9C%ED%99%98%EA%B2%BD-%EC%84%A4%EC%A0%95)
+
+### 개발규칙
+1. [Issue 생성 및 PR 흐름](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5DIssue-%EC%83%9D%EC%84%B1-%EB%B0%8F-PR--%ED%9D%90%EB%A6%84)
+2. [코드 컨벤션](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5D%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
+3. [커밋 컨벤션](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5D%EC%BB%A4%EB%B0%8B-%EC%BB%A8%EB%B2%A4%EC%85%98)
+4. [PR 컨벤션](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5DPR-%EC%BB%A8%EB%B2%A4%EC%85%98)

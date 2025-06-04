@@ -9,3 +9,10 @@
 2. [코드 컨벤션](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5D%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98)
 3. [커밋 컨벤션](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5D%EC%BB%A4%EB%B0%8B-%EC%BB%A8%EB%B2%A4%EC%85%98)
 4. [PR 컨벤션](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B0%9C%EB%B0%9C%EA%B7%9C%EC%B9%99%5DPR-%EC%BB%A8%EB%B2%A4%EC%85%98)
+
+### 데이터베이스
+1. [Prisma Schema](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%5DPrisma-Schema)
+
+### 미들웨어
+1. [글로벌 에러 핸들러](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4%5D-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%97%90%EB%9F%AC%ED%95%B8%EB%93%A4%EB%9F%AC)
+

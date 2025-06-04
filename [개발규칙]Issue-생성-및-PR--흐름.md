@@ -21,10 +21,6 @@
 ### 작성 후 Label 을 꼭 지정합니다.
 <img src="https://github.com/user-attachments/assets/8e9a237d-529f-445a-ae36-aa5525d2065e" width="300"/>
 
-### 진행도는 10 의 단위로 지정할 수 있습니다.
-<img src="https://github.com/user-attachments/assets/ab6fb43d-7191-42e7-bb23-fd70824e39ef" width="100"/>
-
-
 ### 중요사항
 1. **날짜**는 **반드시** yyyy.mm.dd 형태로 작성합니다.
 

@@ -32,4 +32,10 @@
 git switch -c task-{issue number}
 ```
 
+git 브랜치 생성 후 반드시 **git status** 명령어로 브랜치가 정상적으로 바뀌어 있는지 확인합니다.
+
+```shell
+git status
+```
+
 ## PR 생성

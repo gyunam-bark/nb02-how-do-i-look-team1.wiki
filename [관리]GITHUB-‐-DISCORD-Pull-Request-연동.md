@@ -43,6 +43,15 @@ Secret 은 지정하고 나서 다른 곳에 기록하는 것을 권장합니다
 관리자에게도 보이지 않는 것을 원칙으로 하기 때문에, 저장 후 다시 수정하려고 들어가도 기존 값은 보이지 않습니다.
 
 ## Github Actions
+### 파일 위치는 Merge 될 브랜치
+DEV 브랜치에 머지될 예정이라면, DEV 브랜치의 .github/workflows/에 해당 .yml 이 있어야 동작합니다.
+
+```bash
+.github
+ㄴworkflows
+ ㄴpr-to-discord.yml
+```
+
 ### on 이벤트
 Github Actions 에서는 on 이벤트로 특정한 상황일 때 작업들(jobs)을 동작하도록 할 수 있습니다.
 

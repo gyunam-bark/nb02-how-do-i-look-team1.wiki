@@ -33,9 +33,9 @@ Secret 이름은 편하게 지어도 됩니다.
 
 How Do I Look 은 아래의 두 Secret 을 사용합니다.
 
-**DISCORD_WEBHOOK_URL**
+**1. DISCORD_WEBHOOK_URL**
 
-**USER_MAP**
+**2. USER_MAP**
 
 #### 주의
 Secret 은 지정하고 나서 다른 곳에 기록하는 것을 권장합니다.
@@ -71,6 +71,38 @@ Github Actions 는 어떤 이벤트가 동작하면, 정해진 컨테이너를 �
 
 다만, 무료로 사용되는 성능에서는 약간의 딜레이(5초~10초)가 발생합니다. 
 
+### steps
+steps 는 하나의 job 이 사용하는 동작들을 순서대로 작성합니다.
 
+
+```yml
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get PR reviewers
+        id: reviewers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          REPO="${{ github.repository }}"
+
+          echo "Fetching reviewers for PR #$PR_NUMBER from $REPO"
+
+          # GitHub API 호출 및 예외 처리
+          API_RESPONSE=$(gh api repos/$REPO/pulls/$PR_NUMBER 2>/dev/null || echo "")
+
+          if [ -z "$API_RESPONSE" ]; then
+            echo "No response from GitHub API, assuming no reviewers"
+            REVIEWERS="[]"
+          else
+            REVIEWERS=$(echo "$API_RESPONSE" | jq -c '[.requested_reviewers[].login] // []')
+          fi
+
+          echo "Reviewers JSON: $REVIEWERS"
+          echo "reviewers=$REVIEWERS" >> $GITHUB_OUTPUT
+```
 
 ### 

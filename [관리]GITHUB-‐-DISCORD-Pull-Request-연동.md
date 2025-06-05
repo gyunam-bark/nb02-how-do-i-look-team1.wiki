@@ -20,6 +20,28 @@
 
 이 고유 ID 는 Github Actions 에서 메세지를 보낼때 멘션을 지정하기 위한 값이므로, 팀원들의 ID 값들을 리스트업 합니다.
 
+### Github Secret 설정
+Github 내부에는 외부에서 접근할 수 없고, 상수 처럼 사용할 수 있는 Secret 이라는 값을 등록할 수 있습니다.
+
+Github 저장소 내부에서 쓰이는 .env 라고 이해하면 됩니다.
+
+![스크린샷 2025-06-05 오후 3 56 37](https://github.com/user-attachments/assets/51cdc749-4dd5-4755-bd2c-a9bd1cc5accb)
+
+Secret 이름은 편하게 지어도 됩니다. 
+
+하지만 상수기 때문에 대체로 CAMEL_CASE 를 따릅니다.
+
+How Do I Look 은 아래의 두 Secret 을 사용합니다.
+
+**DISCORD_WEBHOOK_URL**
+
+**USER_MAP**
+
+#### 주의
+Secret 은 지정하고 나서 다른 곳에 기록하는 것을 권장합니다.
+
+관리자에게도 보이지 않는 것을 원칙으로 하기 때문에, 저장 후 다시 수정하려고 들어가도 기존 값은 보이지 않습니다.
+
 ## Github Actions
 ### on 이벤트
 Github Actions 에서는 on 이벤트로 특정한 상황일 때 작업들(jobs)을 동작하도록 할 수 있습니다.

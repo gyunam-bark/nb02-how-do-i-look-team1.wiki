@@ -17,3 +17,5 @@
 ## 미들웨어
 1. [글로벌 에러 핸들러](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4%5D%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%97%90%EB%9F%AC-%ED%95%B8%EB%93%A4%EB%9F%AC)
 
+## API
+[tags](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5D-Tags)

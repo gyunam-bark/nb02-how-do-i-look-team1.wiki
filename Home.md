@@ -24,4 +24,4 @@
 3. Curation
 4. Comment
 5. Image
-6. [Tag](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5D-Tags)
+6. [Tag](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5D-Tag)

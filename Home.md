@@ -20,8 +20,8 @@
 
 ## API
 1. [Style](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DStyle)
-2. [Ranking()
-3. [Curation]()
-4. [Comment]()
-5. [Image]()
+2. [Ranking](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DRanking)
+3. [Curation](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DCuration)
+4. [Comment](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DComment)
+5. [Image](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DImage)
 6. [Tag](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DTag)

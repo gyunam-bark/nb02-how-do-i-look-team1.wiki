@@ -74,8 +74,50 @@ Github Actions 는 어떤 이벤트가 동작하면, 정해진 컨테이너를 �
 ### steps
 steps 는 하나의 job 이 사용하는 동작들을 순서대로 작성합니다.
 
+#### 내부 동작 코드는 bash 로 작성합니다.
+run\: 에 해당 step 이 동작할 bash 스크립트를 작성할 수 있습니다.
 
+#### 예시) PR 유저 가져오는 bash 스트립트
 ```yml
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+
+    # steps 는 jobs 안에 있습니다.
+    steps:
+      - name: Get PR reviewers # PULL REQUEST 시 지정된 리뷰어 정보 가져오기
+        id: reviewers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # 깃허브 토큰은 기본 내장 제공되는 토큰입니다.
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          REPO="${{ github.repository }}"
+
+          echo "Fetching reviewers for PR #$PR_NUMBER from $REPO"
+
+          # GitHub API 호출 및 예외 처리
+          API_RESPONSE=$(gh api repos/$REPO/pulls/$PR_NUMBER 2>/dev/null || echo "")
+
+          if [ -z "$API_RESPONSE" ]; then
+            echo "No response from GitHub API, assuming no reviewers"
+            REVIEWERS="[]"
+          else
+            REVIEWERS=$(echo "$API_RESPONSE" | jq -c '[.requested_reviewers[].login] // []')
+          fi
+
+          echo "Reviewers JSON: $REVIEWERS"
+          echo "reviewers=$REVIEWERS" >> $GITHUB_OUTPUT
+```
+
+### pr-to-discord.yml
+```yml
+name: Notify Reviewers on PR
+
+on:
+  workflow_dispatch: # 수동 실행 허용 (테스트용)
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+
 jobs:
   notify-discord:
     runs-on: ubuntu-latest
@@ -103,6 +145,40 @@ jobs:
 
           echo "Reviewers JSON: $REVIEWERS"
           echo "reviewers=$REVIEWERS" >> $GITHUB_OUTPUT
-```
 
-### 
+      - name: Notify Discord
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          USER_MAP: ${{ secrets.USER_MAP }}
+        run: |
+          PR_TITLE="${{ github.event.pull_request.title }}"
+          PR_URL="${{ github.event.pull_request.html_url }}"
+          REVIEWERS=${{ steps.reviewers.outputs.reviewers }}
+
+          echo "Notifying Discord about PR: $PR_TITLE"
+          echo "Reviewers to mention: $REVIEWERS"
+
+          MENTION_LIST=""
+
+          for user in $(echo "$REVIEWERS" | jq -r '.[]'); do
+            DISCORD_ID=$(echo "$USER_MAP" | jq -r --arg u "$user" '.[$u] // empty')
+            if [ -n "$DISCORD_ID" ]; then
+              MENTION_LIST="$MENTION_LIST <@$DISCORD_ID>"
+            else
+              MENTION_LIST="$MENTION_LIST @$user"
+            fi
+          done
+
+          if [ -z "$MENTION_LIST" ]; then
+            MENTION_LIST="(리뷰어가 지정되지 않았습니다)"
+          fi
+
+          curl -X POST "$DISCORD_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d @- <<EOF
+          {
+            "content": "${MENTION_LIST}\n새로운 Pull Request: **${PR_TITLE}**\n${PR_URL}"
+          }
+          EOF
+
+```

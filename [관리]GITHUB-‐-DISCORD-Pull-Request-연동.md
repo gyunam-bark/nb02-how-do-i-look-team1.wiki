@@ -14,6 +14,12 @@
 
 개발자 모드가 활성화 되어야 유저의 고유 ID 를 확인할 수 있습니다.
 
+![스크린샷 2025-06-05 오후 3 51 46](https://github.com/user-attachments/assets/fb580c25-d0a0-4985-8385-3b9b1ff44a3e)
+
+유저 고유 ID 는 숫자로만 이루어져 있습니다.
+
+이 고유 ID 는 Github Actions 에서 메세지를 보낼때 멘션을 지정하기 위한 값이므로, 팀원들의 ID 값들을 리스트업 합니다.
+
 ## Github Actions
 ### on 이벤트
 Github Actions 에서는 on 이벤트로 특정한 상황일 때 작업들(jobs)을 동작하도록 할 수 있습니다.

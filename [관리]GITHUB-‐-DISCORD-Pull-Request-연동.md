@@ -92,30 +92,37 @@ jobs:
   notify-discord:
     runs-on: ubuntu-latest
 
-    # steps 는 jobs 안에 있습니다.
     steps:
-      - name: Get PR reviewers # PULL REQUEST 시 지정된 리뷰어 정보 가져오기
+      - name: Get PR reviewers
         id: reviewers
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # 깃허브 토큰은 기본 내장 제공되는 토큰입니다.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
+
           PR_NUMBER="${{ github.event.pull_request.number }}"
           REPO="${{ github.repository }}"
 
           echo "Fetching reviewers for PR #$PR_NUMBER from $REPO"
 
-          # GitHub API 호출 및 예외 처리
-          API_RESPONSE=$(gh api repos/$REPO/pulls/$PR_NUMBER 2>/dev/null || echo "")
+          API_RESPONSE=$(gh api repos/$REPO/pulls/$PR_NUMBER 2>err.log || echo "")
+          if [ -s err.log ]; then
+            echo "Error from GitHub API:"
+            cat err.log
+          fi
 
           if [ -z "$API_RESPONSE" ]; then
-            echo "No response from GitHub API, assuming no reviewers"
             REVIEWERS="[]"
           else
-            REVIEWERS=$(echo "$API_RESPONSE" | jq -c '[.requested_reviewers[].login] // []')
+            # 안정적으로 리뷰어 목록 파싱 (null 및 빈 배열 모두 처리)
+            REVIEWERS=$(echo "$API_RESPONSE" | jq -c '[.requested_reviewers?[]?.login] // []')
           fi
 
           echo "Reviewers JSON: $REVIEWERS"
-          echo "reviewers=$REVIEWERS" >> $GITHUB_OUTPUT
+
+          # base64 인코딩하여 GitHub Actions output으로 전달
+          REVIEWERS_B64=$(echo "$REVIEWERS" | base64)
+          echo "reviewers_b64=$REVIEWERS_B64" >> "$GITHUB_OUTPUT"
 ```
 
 ### pr-to-discord.yml
@@ -200,3 +207,11 @@ jobs:
           EOF
 
 ```
+
+## 문제해결
+### Github Secret 파싱 에러
+**USER_MAPS** 가 온전한 json 형태여야 합니다. 그리고 띄어쓰기 및 줄바꿈이 없어야 합니다.  
+
+맥의 경우 \'\"\' 쌍따옴표가 스마트 쌍따옴표 로 표시되는 경우가 있습니다. 특히, 맥 내장 기본 메모 에서 쌍따옴표를 사용해서 복사 붙여넣기 할 경우에 해당 문제가 발생할 수 있습니다.
+
+가능한 vscode 에서 json 작업을 해서 secret 에 복사 붙여넣기 하기를 권장합니다.

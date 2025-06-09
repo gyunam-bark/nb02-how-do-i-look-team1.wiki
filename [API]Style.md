@@ -19,6 +19,7 @@
     - 조회수, 큐레이팅수 등 랭킹 기능 지원
 
 
+## 엔드포인트 명세서
 
 메서드 | 엔드포인트 | 설명
 -- | -- | --
@@ -27,6 +28,29 @@ GET | /styles | 스타일 목록 조회
 GET | /styles/:styleId | 스타일 상세 조회
 PUT | /styles/:styleId | 스타일 수정
 DELETE | /styles/:styleId | 스타일 삭제
+
+1. 스타일 등록
+- POST /styles
+- 예시
+
+```
+{
+  "nickname": "나현",
+  "title": "여름 데일리룩",
+  "content": "시원하게 입는게 최고!",
+  "password": "pw1234",
+  "categories": [
+    { "type": "상의", "name": "반팔티", "brand": "유니클로", "price": 19900 }
+  ],
+  "tags": ["캐주얼", "여름", "미니멀"],
+  "images": [
+    { "url": "https://example.com/style.jpg" }
+  ]
+}
+```
+- 동작 방식
+
+    - 태그는 name 배열로 받으면 서버에서 각 name별로 find-or-create 후 연결
 
 
 

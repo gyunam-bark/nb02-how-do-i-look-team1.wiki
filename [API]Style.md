@@ -30,6 +30,7 @@ PUT | /styles/:styleId | 스타일 수정
 DELETE | /styles/:styleId | 스타일 삭제
 
 ### 1. 스타일 등록
+
 - POST /styles
 - 예시
 
@@ -49,8 +50,67 @@ DELETE | /styles/:styleId | 스타일 삭제
 }
 ```
 - 동작 방식
-
     - 태그는 name 배열로 받으면 서버에서 각 name별로 find-or-create 후 연결
+    
+### 2. 스타일 목록 조회
+
+- GET /styles
+- 응답 예시
+```
+{
+  "total": 27,
+  "styles": [
+    {
+      "styleId": 1,
+      "nickname": "나현",
+      "title": "여름 데일리룩",
+      "content": "...",
+      "categories": [...],
+      "tags": [
+        { "tagId": 1, "name": "캐주얼" },
+        { "tagId": 2, "name": "여름" }
+      ],
+      "images": [...],
+      "curationCount": 4,
+      "viewCount": 157,
+      "createdAt": "2025-06-09T00:00:00.000Z"
+    }
+  ]
+}
+```
+- 특징
+    - 인기/최신/큐레이팅순 정렬 지원
+    - 키워드 검색 지원
+
+### 3. 스타일 상세 조회
+
+- GET /styles/:styleId
+- 응답 예시
+
+```
+{
+  "styleId": 1,
+  "nickname": "나현",
+  "title": "여름 데일리룩",
+  "content": "...",
+  "categories": [...],
+  "tags": [
+    { "tagId": 1, "name": "캐주얼" },
+    { "tagId": 2, "name": "여름" }
+  ],
+  "images": [...],
+  "curationCount": 4,
+  "viewCount": 158,
+  "createdAt": "2025-06-09T00:00:00.000Z",
+  "curations": [...],    // 해당 스타일에 달린 큐레이팅
+  "comments": [...]      // 해당 스타일에 달린 댓글
+}
+```
+- 특징
+    - 상세조회시 조회수 1 증가
+    
+### 4. 스타일 수정
+- PUT /styles/:styleId
 
 
 

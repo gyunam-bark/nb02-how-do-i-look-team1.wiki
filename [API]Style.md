@@ -29,7 +29,7 @@ GET | /styles/:styleId | 스타일 상세 조회
 PUT | /styles/:styleId | 스타일 수정
 DELETE | /styles/:styleId | 스타일 삭제
 
-1. 스타일 등록
+### 1. 스타일 등록
 - POST /styles
 - 예시
 

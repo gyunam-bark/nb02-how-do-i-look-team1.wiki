@@ -18,3 +18,17 @@
 
     - 조회수, 큐레이팅수 등 랭킹 기능 지원
 
+
+
+메서드 | 엔드포인트 | 설명
+-- | -- | --
+POST | /styles | 스타일 등록
+GET | /styles | 스타일 목록 조회
+GET | /styles/:styleId | 스타일 상세 조회
+PUT | /styles/:styleId | 스타일 수정
+DELETE | /styles/:styleId | 스타일 삭제
+
+
+
+    
+

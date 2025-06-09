@@ -110,7 +110,36 @@ DELETE | /styles/:styleId | 스타일 삭제
     - 상세조회시 조회수 1 증가
     
 ### 4. 스타일 수정
+
 - PUT /styles/:styleId
+- Body 예시
+
+```
+{
+  "password": "pw1234",
+  "title": "수정된 제목",
+  "content": "수정된 내용",
+  "categories": [ ... ],
+  "tags": ["캐주얼", "여름"], // name 배열
+  "images": [ ... ]
+}
+```
+- 동작 방식
+    - tags는 name 배열 그대로 보내면 서버가 find-or-create로 태그 연결 전체 갱신
+
+### 5. 스타일 삭제
+
+- DELETE /styles/:styleId
+- Body 예시
+
+```
+{
+  "password": "pw1234"
+}
+```
+- 특징
+    - 등록 시 입력한 비밀번호와 일치해야 삭제 가능
+
 
 
 

@@ -1,0 +1,9 @@
+## DESIGN
+
+## FLOW CHART
+
+## SCHEMA STRUCT
+
+## TRIAL AND ERROR
+
+## CODE

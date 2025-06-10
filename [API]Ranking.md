@@ -23,22 +23,25 @@
 <br>
 
 ### 내부 동작 흐름
-**1. rank-route.js **
-`router.get('/', rankController.getRankingList.bind(rankController))` <br>
-* `/rank?` 경로에 GET 요청이 들어오면, `RankController`의 `getRankingList `메서드 실행<br>
+1. rank-route.js <br>
+`router.get('/', rankController.getRankingList.bind(rankController))`
+* `/rank?` 경로에 GET 요청이 들어오면, `RankController`의 `getRankingList `메서드 실행
+<br>
 
-**2. rank-controller.js**
-* 쿼리 파라미터 page, pageSize, rankBy를 처리 <br>
-* rankBy 값이 유효하지 않으면 400 응답 <br>
-* `RankService`의 `getRankingList` 호출 <br>
+2. rank-controller.js
+* 쿼리 파라미터 page, pageSize, rankBy를 처리 
+* rankBy 값이 유효하지 않으면 400 응답 
+* `RankService`의 `getRankingList` 호출 
+<br>
 
-**3. rank-service.js ** 
+3. rank-service.js 
 * `style`, `styleImages`, `styleTags`, `categories`, `curations `테이블을 조회 <br>
-* 각 스타일의 평균 점수를 기준에 따라 계산 <br>
+* 각 스타일의 평균 점수를 기준에 따라 계산 
 * total: (trendy + personality + practicality + costEffectiveness) / 4 (나머지 항목은 해당 점수만 사용)
 * 점수 순으로 정렬
 * 페이지네이션 처리 (slice)
 * 각 스타일에 대해 필요한 필드 구성 : 썸네일 이미지, 태그 및 상의 카테고리, 뷰 수, 큐레이션 수, 등록일, 랭킹, 점수 등 포함
+<br>
 
 ### 디렉토리 구조
 ![image](https://github.com/user-attachments/assets/7872a7a6-477a-45ae-83b8-be74cbfe3814)

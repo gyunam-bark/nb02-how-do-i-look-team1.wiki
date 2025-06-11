@@ -67,7 +67,6 @@
 | PERSONALITY | personality |
 | PRACTICALITY | practicality |
 | COST_EFFECTIVENESS | costEffectiveness |
-```
 
 ## 스키마 구조체
 

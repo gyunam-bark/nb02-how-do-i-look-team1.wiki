@@ -47,7 +47,7 @@ npx prisma db seed
     - https://img.example.com/style1.jpg
 ```
 
-    - ... (style12까지)
+     - ... (style12까지)
 
 ### 3.3 스타일(Style)
 **- 용도:** 실제 스타일 게시글 데이터

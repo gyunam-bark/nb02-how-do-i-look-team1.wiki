@@ -35,6 +35,8 @@ export default {
 
 ```js
 import { validateRequest, getRankingListSchema } from '../middlewares/dto-middleware.js';
+
+router.get('/', validateRequest(getRankingListSchema), rankController.getRankingList.bind(rankController));
 ```
 
 Ranking 에서는 엔드포인트가 '/' 로 하나이기 때문에 하나의 엔드포인트 스키마 구조체를 가져옵니다.

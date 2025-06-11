@@ -52,7 +52,7 @@
 * Firebase에 업로드된 파일에 대해 Signed URL (공개 URL) 생성 : <br>
 ![image](https://github.com/user-attachments/assets/104a1276-54c8-4d29-a022-bdb7f1708457) <br>
 
-* 이미지 URL을 DB에 저장
+* DB에 저장된 후 최종적으로 이미지 URL 반환
 
 <br>
 

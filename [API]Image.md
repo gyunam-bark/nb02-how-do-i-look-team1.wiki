@@ -68,7 +68,7 @@ DB 연동을 담당하는 서비스 계층 입니다. <br>
 
 
 **4. firebase-admin.js** <br>
-* Firebase Admin SDK를 초기화하고 `Storage Bucket` 인스턴스 생성
+Firebase Admin SDK를 초기화하고 `Storage Bucket` 인스턴스를 생성합니다. <br>
 * 환경 변수 FIREBASE_CONFIG 를 JSON으로 파싱하여 서비스 계정 키 로드
 * 줄 바꿈이 `\\n`으로 되어 있는 경우 복원 처리 포함
 * 생성된 bucket 객체를 통해 Firebase Storage에 직접 접근 및 조작 가능

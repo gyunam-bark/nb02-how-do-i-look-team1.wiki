@@ -1,6 +1,8 @@
 ## 설계
 ![DTO_DESIGN](https://github.com/user-attachments/assets/e08ca78e-2646-4686-a4d0-04b914681eae)
 
+## 사용법
+
 ## 스키마 제한사항 상수 목록
 ### 숫자 범위 상수
 ```js
@@ -273,6 +275,29 @@ export const deleteCommentSchema = {
 };
 ```
 
-## 시행착오
-
 ## 미들웨어
+```js
+export const validateRequest = (schema = {}) => {
+  return async (req = {}, _res = {}, next) => {
+    try {
+      req.validated = {
+        body: schema.body ? create(req.body ?? {}, schema.body) : undefined,
+        query: schema.query ? create(req.query ?? {}, schema.query) : undefined,
+        params: schema.params ? create(req.params ?? {}, schema.params) : undefined,
+      };
+
+      // NEXT TO CONTROLLER
+      next();
+    } catch (error) {
+      if (error instanceof StructError) {
+        error.statusCode = 400;
+        error.message = undefined;
+      }
+      // NEXT TO ERROR
+      next(error);
+    }
+  };
+};
+```
+
+## 시행착오

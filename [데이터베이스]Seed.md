@@ -43,8 +43,9 @@ npx prisma db seed
 **- 생성 데이터:** 12개
 
 **- URL 예시**
-
-    - ```https://img.example.com/style1.jpg```
+```
+    - https://img.example.com/style1.jpg
+```
 
     - ... (style12까지)
 

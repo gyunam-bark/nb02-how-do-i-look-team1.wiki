@@ -38,14 +38,29 @@ DELETE | /styles/:styleId | 스타일 삭제
 {
   "nickname": "나현",
   "title": "여름 데일리룩",
-  "content": "시원하게 입는게 최고!",
+  "content": "올여름 시원하게 입고 싶어서 이렇게 입었어요!",
   "password": "pw1234",
-  "categories": [
-    { "type": "TOP", "name": "반팔티", "brand": "유니클로", "price": 19900 }
-  ],
+  "categories": {
+    "top": {
+      "name": "반팔티",
+      "brand": "유니클로",
+      "price": 19900
+    },
+    "bottom": {
+      "name": "숏팬츠",
+      "brand": "지오다노",
+      "price": 15900
+    },
+    "shoes": {
+      "name": "런닝화",
+      "brand": "나이키",
+      "price": 99000
+    }
+  },
   "tags": ["캐주얼", "여름", "미니멀"],
-  "images": [
-    { "url": "https://example.com/style.jpg" }
+  "imageUrls": [
+    "https://cdn.example.com/styles/ny01.jpg",
+    "https://cdn.example.com/styles/ny02.jpg"
   ]
 }
 ```
@@ -57,26 +72,66 @@ DELETE | /styles/:styleId | 스타일 삭제
 - GET /styles
 - 응답 예시
 ```
-{
-  "total": 27,
-  "styles": [
-    {
-      "styleId": 1,
-      "nickname": "나현",
-      "title": "여름 데일리룩",
-      "content": "...",
-      "categories": [...],
-      "tags": [
-        { "tagId": 1, "name": "캐주얼" },
-        { "tagId": 2, "name": "여름" }
-      ],
-      "images": [...],
-      "curationCount": 4,
-      "viewCount": 157,
-      "createdAt": "2025-06-09T00:00:00.000Z"
-    }
-  ]
-}
+"total": 4,
+    "styles": [
+        {
+            "styleId": 6,
+            "nickname": "나현",
+            "title": "여름 데일리룩",
+            "content": "올여름 시원하게 입고 싶어서 이렇게 입었어요!",
+            "password": "pw1234",
+            "curationCount": 0,
+            "viewCount": 0,
+            "createdAt": "2025-06-11T01:16:58.387Z",
+            "updatedAt": "2025-06-11T01:16:58.387Z",
+            "categories": {
+                "top": {
+                    "name": "반팔티",
+                    "brand": "유니클로",
+                    "price": "19900"
+                },
+                "bottom": {
+                    "name": "숏팬츠",
+                    "brand": "지오다노",
+                    "price": "15900"
+                },
+                "shoes": {
+                    "name": "런닝화",
+                    "brand": "나이키",
+                    "price": "99000"
+                }
+            },
+            "styleTags": [
+                {
+                    "styleId": 6,
+                    "tagId": 3,
+                    "tag": {
+                        "tagId": 3,
+                        "name": "미니멀"
+                    }
+                },
+                {
+                    "styleId": 6,
+                    "tagId": 2,
+                    "tag": {
+                        "tagId": 2,
+                        "name": "여름"
+                    }
+                },
+                {
+                    "styleId": 6,
+                    "tagId": 1,
+                    "tag": {
+                        "tagId": 1,
+                        "name": "캐주얼"
+                    }
+                }
+            ],
+            "styleImages": [],
+            "_count": {
+                "curations": 0
+            }
+        },
 ```
 - 특징
     - 인기/최신/큐레이팅순 정렬 지원한다.
@@ -89,21 +144,61 @@ DELETE | /styles/:styleId | 스타일 삭제
 
 ```
 {
-  "styleId": 1,
-  "nickname": "나현",
-  "title": "여름 데일리룩",
-  "content": "...",
-  "categories": [...],
-  "tags": [
-    { "tagId": 1, "name": "캐주얼" },
-    { "tagId": 2, "name": "여름" }
-  ],
-  "images": [...],
-  "curationCount": 4,
-  "viewCount": 158,
-  "createdAt": "2025-06-09T00:00:00.000Z",
-  "curations": [...],    // 해당 스타일에 달린 큐레이팅
-  "comments": [...]      // 해당 스타일에 달린 댓글
+    "styleId": 6,
+    "nickname": "나현",
+    "title": "수정된 여름 데일리룩",
+    "content": "시원한 코디에서 밝은 컬러로 바꿨어요!",
+    "password": "pw1234",
+    "curationCount": 0,
+    "viewCount": 2,
+    "createdAt": "2025-06-11T01:16:58.387Z",
+    "updatedAt": "2025-06-11T01:27:12.456Z",
+    "categories": {
+        "top": {
+            "name": "민소매 티셔츠",
+            "brand": "H&M",
+            "price": "15000"
+        },
+        "bottom": {
+            "name": "반바지",
+            "brand": "topten",
+            "price": "26500"
+        },
+        "shoes": {
+            "name": "샌들",
+            "brand": "버켄스탁",
+            "price": "120000"
+        }
+    },
+    "styleTags": [
+        {
+            "styleId": 6,
+            "tagId": 7,
+            "tag": {
+                "tagId": 7,
+                "name": "컬러풀"
+            }
+        },
+        {
+            "styleId": 6,
+            "tagId": 2,
+            "tag": {
+                "tagId": 2,
+                "name": "여름"
+            }
+        },
+        {
+            "styleId": 6,
+            "tagId": 1,
+            "tag": {
+                "tagId": 1,
+                "name": "캐주얼"
+            }
+        }
+    ],
+    "styleImages": [],
+    "curations": [],
+    "comments": []
 }
 ```
 - 특징
@@ -116,12 +211,32 @@ DELETE | /styles/:styleId | 스타일 삭제
 
 ```
 {
+  "nickname": "나현",
+  "title": "수정된 여름 데일리룩",
+  "content": "시원한 코디에서 밝은 컬러로 바꿨어요!",
   "password": "pw1234",
-  "title": "수정된 제목",
-  "content": "수정된 내용",
-  "categories": [ ... ],
-  "tags": ["캐주얼", "여름"], // name 배열
-  "images": [ ... ]
+  "categories": {
+    "top": {
+      "name": "민소매 티셔츠",
+      "brand": "H&M",
+      "price": 15000
+    },
+    "bottom": {
+      "name": "반바지",
+      "brand": "topten",
+      "price": 26500
+    },
+    "shoes": {
+      "name": "샌들",
+      "brand": "버켄스탁",
+      "price": 120000
+    }
+  },
+  "tags": ["캐주얼", "여름", "컬러풀"],
+  "imageUrls": [
+    "https://cdn.example.com/styles/ny01.jpg",
+    "https://cdn.example.com/styles/ny02.jpg"
+  ]
 }
 ```
 - 동작 방식

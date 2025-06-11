@@ -81,7 +81,7 @@ npx prisma db seed
 
 
 style | nickname | content | password | trendy | personality | practicality | costEffectiveness
--- | -- | -- | -- | -- | -- | -- | --
+:----:|:----:|:----:|:----:|:----:|:----:|:----:|:----:
 1 | 리뷰어A | 여름에 정말 잘 어울리는 룩이네요! | cur1 | 5 | 4 | 5 | 4
 1 | 리뷰어B | 미니멀하지만 포인트가 살아있어요 | cur2 | 4 | 5 | 4 | 5
 2 | 리뷰어C | 청자켓 찢어진 데님 조합 최고! | cur3 | 3 | 5 | 4 | 3

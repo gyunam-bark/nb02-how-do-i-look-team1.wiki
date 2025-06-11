@@ -10,6 +10,16 @@ model Tag {
 
   styleTags StyleTag[]
 }
+
+model StyleTag {
+  styleId Int
+  tagId   Int
+
+  tag   Tag   @relation(fields: [tagId], references: [tagId])
+  style Style @relation(fields: [styleId], references: [styleId])
+
+  @@id([styleId, tagId]) // 복합 PK
+}
 ```
 
 ## 코드

@@ -1,6 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+
 # | nickname | title | content | password | 대표 카테고리 | 주요 태그 | 이미지
 -- | -- | -- | -- | -- | -- | -- | --
 1 | 혜원 | 여름 미니멀룩 | 린넨 셔츠와 와이드 슬랙스 | pw1 | TOP, BOTTOM, SHOES | 미니멀, 여름 | 1,2
@@ -14,6 +12,3 @@
 9 | 혜윤 | 모던 가방 포인트룩 | 블라우스, 컬러백 | pw9 | TOP, BAG | 미니멀, 컬러풀 | 12
 10 | 재욱 | 남친룩의 정석 | 셔츠, 슬랙스, 더비슈즈 | pw10 | TOP, BOTTOM, SHOES | 포멀, 캐주얼 | 1,5
 
-</body></html><!--EndFragment-->
-</body>
-</html>

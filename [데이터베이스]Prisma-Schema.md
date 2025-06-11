@@ -13,7 +13,7 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
+  //output   = "../generated/prisma"
 }
 
 datasource db {
@@ -32,11 +32,10 @@ model Style {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
-  curations  Curation[]
-  categories Category[]
-  comments   Comment[]
-  images     Image[]
-  styleTags  StyleTag[] // 연결고리 
+  curations   Curation[]
+  categories  Category[]
+  styleImages StyleImage[]
+  styleTags   StyleTag[] // 연결고리
 }
 
 model Curation {
@@ -52,21 +51,19 @@ model Curation {
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  style    Style     @relation(fields: [styleId], references: [styleId])
-  comments Comment[]
+  style    Style    @relation(fields: [styleId], references: [styleId])
+  comments Comment?
 }
 
 model Comment {
   commentId  Int      @id @default(autoincrement())
-  curationId Int
-  styleId    Int
+  curationId Int      @unique
   content    String
   password   String
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 
   curation Curation @relation(fields: [curationId], references: [curationId])
-  style    Style    @relation(fields: [styleId], references: [styleId])
 }
 
 model Category {
@@ -91,11 +88,21 @@ enum CategoryType {
 }
 
 model Image {
-  imageId  Int    @id @default(autoincrement())
-  styleId  Int
-  imageUrl String
+  imageId     Int          @id @default(autoincrement())
+  imageUrl    String
+  createdAt   DateTime     @default(now()) // 업로드 시점 저장용 
+  styleImages StyleImage[]
+}
+
+// 중간 테이블
+model StyleImage {
+  styleId Int
+  imageId Int
 
   style Style @relation(fields: [styleId], references: [styleId])
+  image Image @relation(fields: [imageId], references: [imageId])
+
+  @@id([styleId, imageId]) // 복합 PK
 }
 
 model Tag {
@@ -114,4 +121,5 @@ model StyleTag {
 
   @@id([styleId, tagId]) // 복합 PK
 }
+
 ```

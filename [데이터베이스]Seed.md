@@ -22,7 +22,7 @@ npx prisma db seed
 
 
 name
---
+------
 캐주얼
 스트릿
 미니멀

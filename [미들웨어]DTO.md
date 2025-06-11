@@ -3,71 +3,275 @@
 
 ## 스키마 제한사항 상수 목록
 ### 숫자 범위 상수
+```js
+const ID_MIN = 1;
+const PAGE_MIN = 1;
+const PAGE_SIZE_MIN = 0;
+const SORT_BY_ENUMS = {
+  LATEST: 'latest',
+  MOST_VIEWED: 'mostViewed',
+  MOST_CURATED: 'mostCurated',
+};
+const SEARCH_BY_STYLE_ENUMS = {
+  NICKNAME: 'nickname',
+  TITLE: 'title',
+  CONTENT: 'content',
+  TAG: 'tag',
+};
+const SEARCH_BY_CURATION_ENUMS = {
+  NICKNAME: 'nickname',
+  CONTENT: 'content',
+};
+const RANK_BY_ENUMS = {
+  TOTAL: 'total',
+  TRENDY: 'trendy',
+  PERSONALITY: 'personality',
+  PRACTICALITY: 'practicality',
+  COST_EFFECTIVENESS: 'costEffectiveness',
+};
+const KEYWORD_MIN = 1;
+const KEYWORD_MAX = 32;
+const NICKNAME_MIN = 1;
+const NICKNAME_MAX = 32;
+const TAG_MIN = 1;
+const TAG_MAX = 16;
+const TITLE_MIN = 1;
+const TITLE_MAX = 64;
+const CONTENT_MIN = 1;
+const CONTENT_MAX = 256;
+const PASSWORD_MIN = 4;
+const PASSWORD_MAX = 16;
+const NAME_MIN = 1;
+const NAME_MAX = 64;
+const BRAND_MIN = 1;
+const BRAND_MAX = 64;
+const PRICE_MIN = 0;
+const IMAGE_URL_MIN = 1;
+const IMAGE_URL_MAX = 2048;
+const TRENDY_MIN = 0;
+const PERSONALITY_MIN = 0;
+const PRACTICALITY_MIN = 0;
+const COST_EFFECTIVENESS_MIN = 0;
+```
 
-| 이름 | 값 | 설명 |
-|------|-----|------------------------|
-| ID_MIN | 1 | ID 최소값 |
-| PAGE_MIN | 1 | 페이지 최소값 |
-| PAGE_SIZE_MIN | 0 | 페이지 사이즈 최소값 |
-| KEYWORD_MIN | 1 | 키워드 최소 길이 |
-| KEYWORD_MAX | 32 | 키워드 최대 길이 |
-| NICKNAME_MIN | 1 | 닉네임 최소 길이 |
-| NICKNAME_MAX | 32 | 닉네임 최대 길이 |
-| TAG_MIN | 1 | 태그 최소 길이 |
-| TAG_MAX | 16 | 태그 최대 길이 |
-| TITLE_MIN | 1 | 제목 최소 길이 |
-| TITLE_MAX | 64 | 제목 최대 길이 |
-| CONTENT_MIN | 1 | 본문 최소 길이 |
-| CONTENT_MAX | 256 | 본문 최대 길이 |
-| PASSWORD_MIN | 4 | 비밀번호 최소 길이 |
-| PASSWORD_MAX | 16 | 비밀번호 최대 길이 |
-| NAME_MIN | 1 | 상품명 최소 길이 |
-| NAME_MAX | 64 | 상품명 최대 길이 |
-| BRAND_MIN | 1 | 브랜드명 최소 길이 |
-| BRAND_MAX | 64 | 브랜드명 최대 길이 |
-| PRICE_MIN | 0 | 가격 최소값 |
-| IMAGE_URL_MIN | 1 | 이미지 URL 최소 길이 |
-| IMAGE_URL_MAX | 2048 | 이미지 URL 최대 길이 |
-| TRENDY_MIN | 0 | 트렌디 점수 최소값 |
-| PERSONALITY_MIN | 0 | 개성 점수 최소값 |
-| PRACTICALITY_MIN | 0 | 실용성 점수 최소값 |
-| COST_EFFECTIVENESS_MIN | 0 | 가성비 점수 최소값 |
+## COERCE 정의
+```js
+const stringToInteger = (value) => {
+  const integer = Number(value);
+  if (!Number.isInteger(integer)) {
+    throw new Error(`${value} is not an integer`);
+  }
+  return integer;
+};
 
-### SORT_BY_ENUMS
+const integer = coerce(number(), string(), stringToInteger);
+```
 
-| 키 | 값 |
-|----|----------------|
-| LATEST | latest |
-| MOST_VIEWED | mostViewed |
-| MOST_CURATED | mostCurated |
+## 파라미터 정의
+```js
+const id = min(integer, ID_MIN);
+const page = min(integer, PAGE_MIN);
+const pageSize = min(integer, PAGE_SIZE_MIN);
+const sortBy = enums(Object.values(SORT_BY_ENUMS));
+const searchByStyle = enums(Object.values(SEARCH_BY_STYLE_ENUMS));
+const searchByCuration = enums(Object.values(SEARCH_BY_CURATION_ENUMS));
+const rankBy = enums(Object.values(RANK_BY_ENUMS));
+const keyword = size(string(), KEYWORD_MIN, KEYWORD_MAX);
+const tag = size(string(), TAG_MIN, TAG_MAX);
+const tags = array(tag);
+const nickname = size(string(), NICKNAME_MIN, NICKNAME_MAX);
+const title = size(string(), TITLE_MIN, TITLE_MAX);
+const content = size(string(), CONTENT_MIN, CONTENT_MAX);
+const password = size(string(), PASSWORD_MIN, PASSWORD_MAX);
+const name = size(string(), NAME_MIN, NAME_MAX);
+const brand = size(string(), BRAND_MIN, BRAND_MAX);
+const price = min(integer, PRICE_MIN);
+const imageUrl = size(string(), IMAGE_URL_MIN, IMAGE_URL_MAX);
+const imageUrls = array(imageUrl);
+const trendy = min(integer, TRENDY_MIN);
+const personality = min(integer, PERSONALITY_MIN);
+const practicality = min(integer, PRACTICALITY_MIN);
+const costEffectiveness = min(integer, COST_EFFECTIVENESS_MIN);
 
-### SEARCH_BY_STYLE_ENUMS
-
-| 키 | 값 |
-|------|----------|
-| NICKNAME | nickname |
-| TITLE | title |
-| CONTENT | content |
-| TAG | tag |
-
-### SEARCH_BY_CURATION_ENUMS
-
-| 키 | 값 |
-|------|----------|
-| NICKNAME | nickname |
-| CONTENT | content |
-
-### RANK_BY_ENUMS
-
-| 키 | 값 |
-|----------------------|-----------------------|
-| TOTAL | total |
-| TRENDY | trendy |
-| PERSONALITY | personality |
-| PRACTICALITY | practicality |
-| COST_EFFECTIVENESS | costEffectiveness |
+// NESTED PARAMETER
+const category = object({
+  name: name,
+  brand: brand,
+  price: price,
+});
+const categories = object({
+  top: optional(category),
+  bottom: optional(category),
+  outer: optional(category),
+  dress: optional(category),
+  shoes: optional(category),
+  bag: optional(category),
+  accessory: optional(category),
+});
+```
 
 ## 스키마 구조체
+### Style
+```js
+// POST:STYLE
+export const createStyleSchema = {
+  body: object({
+    nickname: nickname,
+    title: title,
+    content: content,
+    password: password,
+    categories: categories,
+    tags: optional(tags),
+    imageUrls: optional(imageUrls),
+  }),
+  query: object({}),
+  params: object({}),
+};
+// GET:STYLE_LIST
+export const getStyleListSchema = {
+  body: object({}),
+  query: object({
+    page: optional(page),
+    pageSize: optional(pageSize),
+    sortBy: optional(sortBy),
+    searchBy: optional(searchByStyle),
+    keyword: optional(keyword),
+    tag: optional(tag),
+  }),
+  params: object({}),
+};
+// PUT:STYLE
+export const updateStyleSchema = {
+  body: object({}),
+  query: object({}),
+  params: object({
+    styleId: id,
+  }),
+};
+// DELETE:STYLE
+export const deleteStyleSchema = {
+  body: object({}),
+  query: object({}),
+  params: object({
+    styleId: id,
+  }),
+};
+// GET:STYLE
+export const getStyleDetailSchema = {
+  body: object({}),
+  query: object({}),
+  params: object({
+    styleId: id,
+  }),
+};
+```
+
+### Ranking
+```js
+// GET:RANKING
+export const getRankingListSchema = {
+  body: object({}),
+  query: object({
+    page: optional(page),
+    pageSize: optional(pageSize),
+    rankBy: optional(rankBy),
+  }),
+  params: object({}),
+};
+```
+
+### Curation
+```js
+// POST:CURATION
+export const createCurationSchema = {
+  body: object({
+    nickname: nickname,
+    content: content,
+    password: password,
+    trendy: trendy,
+    personality: personality,
+    practicality: practicality,
+    costEffectiveness: costEffectiveness,
+  }),
+  query: object({}),
+  params: object({
+    styleId: id,
+  }),
+};
+// GET:CURATION_LIST
+export const getCurationListSchema = {
+  body: object({}),
+  query: object({
+    page: optional(page),
+    pageSize: optional(pageSize),
+    searchBy: optional(searchByCuration),
+    keyword: optional(keyword),
+  }),
+  params: object({
+    styleId: id,
+  }),
+};
+// PUT:CURATION
+export const updateCurationSchema = {
+  body: object({
+    nickname: nickname,
+    content: content,
+    password: password,
+    trendy: trendy,
+    personality: personality,
+    practicality: practicality,
+    costEffectiveness: costEffectiveness,
+  }),
+  query: object({}),
+  params: object({
+    curationId: id,
+  }),
+};
+// DELETE:CURATION
+export const deleteCurationSchema = {
+  body: object({}),
+  query: object({}),
+  params: object({
+    curationId: id,
+  }),
+};
+```
+
+### Comment
+```js
+// POST:COMMENT
+export const createCommentSchema = {
+  body: object({
+    content: content,
+    password: password,
+  }),
+  query: object({}),
+  params: object({
+    curationId: id,
+  }),
+};
+// PUT:COMMENT
+export const updateCommentSchema = {
+  body: object({
+    content: content,
+    password: password,
+  }),
+  query: object({}),
+  params: object({
+    commentId: id,
+  }),
+};
+// DELETE:COMMENT
+export const deleteCommentSchema = {
+  body: object({
+    password: password,
+  }),
+  query: object({}),
+  params: object({
+    commentId: id,
+  }),
+};
+```
 
 ## 시행착오
 

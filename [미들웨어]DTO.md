@@ -1,4 +1,5 @@
 ## 설계
+![DTO_DESIGN](https://github.com/user-attachments/assets/e08ca78e-2646-4686-a4d0-04b914681eae)
 
 ## 스키마 제한사항 상수 목록
 ### 숫자 범위 상수

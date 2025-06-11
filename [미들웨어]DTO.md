@@ -2,6 +2,53 @@
 ![DTO_DESIGN](https://github.com/user-attachments/assets/e08ca78e-2646-4686-a4d0-04b914681eae)
 
 ## 사용법
+### 1. dto-middleware.js 에서 적용하려는 엔드포인트 구조체를 확인합니다.
+
+이 문서 혹은 dto-middleware.js 코드 가장 아래에 모든 엔드포인트 구조체가 정리되어 있습니다.
+
+```js
+export default {
+  validateRequest,
+  // STYLE
+  createStyleSchema,
+  getStyleListSchema,
+  updateStyleSchema,
+  getStyleDetailSchema,
+  deleteStyleSchema,
+  // RANKING
+  getRankingListSchema,
+  // CURATION
+  createCurationSchema,
+  getCurationListSchema,
+  updateCurationSchema,
+  deleteCurationSchema,
+  // COMMENT
+  createCommentSchema,
+  updateCommentSchema,
+  deleteCommentSchema,
+};
+```
+
+### 2. *-routers.js 에서 validateRequest 와 위에서 확인한 엔드포인트 구조체를 import 합니다.
+
+아래의 예시는 Ranking 을 기준으로 합니다.
+
+```js
+import { validateRequest, getRankingListSchema } from '../middlewares/dto-middleware.js';
+```
+
+Ranking 에서는 엔드포인트가 '/' 로 하나이기 때문에 하나의 엔드포인트 스키마 구조체를 가져옵니다.
+
+만약 여러 개의 엔드포인트가 있을 경우 그 갯수만큼 가져와야 합니다!
+
+### 3. *-controllers.js 에서 req 대신 req.validate 객체를 사용합니다.
+req.body, req.query, req.params 대신 req.validate.body, req.validate.query, req.validate.params 를 사용합니다.
+
+위와 마찬가지로 아래는 Ranking 의 예시입니다.
+
+```js
+const { page = 1, pageSize = 10, rankBy = 'total' } = req.validated.query;
+```
 
 ## 스키마 제한사항 상수 목록
 ### 숫자 범위 상수

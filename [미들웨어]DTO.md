@@ -301,3 +301,38 @@ export const validateRequest = (schema = {}) => {
 ```
 
 ## 시행착오
+### 1. 기본적으로 제공받는 req 객체는 getter 로만 접근할 수 있다.
+req.body, req.query. req.params 와 같이 express 에서 기본적으로 제공하는 내부 객체는 임의로 수정할 수 없다.
+
+즉, 아래와 같은 코드는 에러를 발생한다.
+
+```js
+req.query = schema.query ? create(req.query ?? {}, schema.query) : undefined
+```
+
+그래서 req 내부에 validated={} 를 새로 만들어서 그 안에 넣어서 넘겨주는 방식을 통해서 Controller 에 전달한다.
+
+```js
+req.validated = {
+  body: schema.body ? create(req.body ?? {}, schema.body) : undefined,
+  query: schema.query ? create(req.query ?? {}, schema.query) : undefined,
+  params: schema.params ? create(req.params ?? {}, schema.params) : undefined,
+};
+```
+
+### 2. coerce 를 사용할 때엔 create 를 사용할 것.
+superstruct 의 coerce 는 들어온 값을 지정한 형식에 따라 변경해서 검증하는 기능이다.
+
+그래서 문자열 '1' 로 들어온 요청 파라미터를 숫자 1 로 변형해서 검증한 값을 전달한다.
+
+다만 validate 와 달리 error 를 내부에서 자체적으로 반환하기 때문에 try{}catch(error){} 에서 별도로 체크 후 에러를 전달한다.
+
+```js
+catch (error) {
+  if (error instanceof StructError) {
+    error.statusCode = 400;
+  }
+  // NEXT TO ERROR
+  next(error);
+}
+```

@@ -16,6 +16,11 @@ prisma/seed.js
 npx prisma db seed
 ```
 
+**- 초기화**
+```shell
+npx prisma migrate reset --force
+```
+
 ## 3. 데이터 구조 및 예시
 
 ### 3.1 태그(Tag)

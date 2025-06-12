@@ -22,6 +22,58 @@ model StyleTag {
 }
 ```
 
+## 시행착오
+### 1. FE 코드를 보아야 아는 것도 있다.
+#### 현상
+처음 FE 코드를 연동할 때 /tags 와 관련된 에러가 발생했다.
+
+#### 원인
+FE 연동 전에는 스키마에 작성 된 것과 다른 API 명세서를 참고해서 아래와 같은 구조로 반환하도록 코드를 작성했었다.
+
+```js
+return {
+  totalItemCount: totalItemCount,
+  data: tagList,
+};
+```
+
+근데 FE 를 연동하는 과정에서 tags 를 정상적으로 불러올 수 없다고 에러가 발생했다.
+
+tags 를 가져오는 FE 코드를 확인했더니, 아래와 같이 문자열 배열\(string[]\)로 받아온다는 것을 확인 할 수 있었다.
+
+```typescript
+const getGalleryTags = async () => {
+  const { tags } = await getGalleryTagsApi()
+  return tags as string[]
+}
+```
+
+#### 해결책
+크게 두 가지의 방향성이 있었다.
+
+1. 문자열 배열을 반환하도록 API 코드를 수정
+2. FE 코드에 Tags 타입을 추가해서 처리
+
+약간의 고민 끝에 **1. 문자열 배열을 반환하도록 API 코드를 수정** 하는 것을 선택했다.
+
+가능한 다른 API 들의 목록을 가져오는 구조를 지키고 싶었지만, 이 /tags 가 FE 가 실행될 때 초창기에 불린다는 구조적 특징이 있었다.
+
+즉, 내가 이 문제를 빨리 해결 할 수록 팀원들이 빨리 개인의 엔드포인트를 작업할 수 있었다.
+
+그리고 우리가 현재 개발 중인 서비스에서 이 /tags 엔드포인트는 그렇게까지 중요한 부분을 차지하는 것도 아니었다.
+
+그냥 빨리 수정하고, 다른 수정 사항 또는 추가 사항을 고려하는 것이 훨씬 생산적이라고 판단 되었다.
+
+그리하여 최종적으로 반환 객체의 모습은 아래와 같다.
+
+```js
+const tagList = await db.tag.findMany();
+
+const nameArray = tagList.map((tag) => tag.name);
+
+return nameArray;
+```
+
 ## 코드
 ### tag-router.js
 ```js
@@ -37,5 +89,3 @@ model StyleTag {
 ```js
 
 ```
-
-## 시행착오

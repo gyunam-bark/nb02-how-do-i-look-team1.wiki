@@ -28,7 +28,11 @@ model StyleTag {
 처음 FE 코드를 연동할 때 /tags 와 관련된 에러가 발생했다.
 
 #### 원인
-FE 연동 전에는 스키마에 작성 된 것과 다른 API 명세서를 참고해서 아래와 같은 구조로 반환하도록 코드를 작성했었다.
+/tags 은 특이하게도 엔드포인트를 제외하고는 API 명세서에 아무것도 정리된 것이 없다.
+
+![스크린샷 2025-06-12 오전 11 44 57](https://github.com/user-attachments/assets/b9af56bd-4c17-498c-8901-52c08a88d04e)
+
+그래서 FE 연동 전에는 스키마에 작성 된 것과 다른 API 명세서를 참고해서 아래와 같은 구조로 반환하도록 코드를 작성했었다.
 
 ```js
 return {
@@ -73,6 +77,11 @@ const nameArray = tagList.map((tag) => tag.name);
 
 return nameArray;
 ```
+
+#### 개인메모
+API 명세서에 자유롭게 하라고 되어 있었는데, 정작 Response 는 형태를 정해서 받고 있었다.
+
+하다못해 API 명세서의 Response 항목에 **\[2025_트렌드,여름\]** 과 같이 예시를 적어뒀으면 시행착오가 덜하지 않았을까 생각한다.
 
 ## 코드
 ### tag-router.js

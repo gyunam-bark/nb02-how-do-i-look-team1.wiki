@@ -41,7 +41,7 @@ DELETE | /comments/:commentId | 답글 삭제
 
 ## 동작 방식
 
-1. 요청이 들어오면 `curation-routes.js` 또는 `comment-route.js` 에서 `CommentController` 의 해당 함수가 실행.
+1. 요청이 들어오면 `curation-route.js` 또는 `comment-route.js` 에서 `CommentController` 의 해당 함수가 실행.
 
 2. `req.body` 와 `req.params` 에서 필요한 필드를 추출 후, 요청에 맞는 `comment-service.js` 의 서비스 함수들을 호출.
 

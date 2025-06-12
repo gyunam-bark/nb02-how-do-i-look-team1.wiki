@@ -16,7 +16,7 @@ DELETE | /comments/:commentId | 답글 삭제
 
 ## 설명 및 사용법
 
-### 데이터 접근법
+### 데이터 접근 방식
 
 ![code 01](https://github.com/user-attachments/assets/bdd337cb-f668-4796-b41c-b78aebc56ba4)
 

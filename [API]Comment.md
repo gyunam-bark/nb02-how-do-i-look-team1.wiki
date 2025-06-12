@@ -39,7 +39,7 @@ DELETE | /comments/:commentId | 답글 삭제
 <br><br>
 
 
-## 동작 방식 요약
+## 동작 방식
 
 1. 요청이 들어오면 `curation-routes.js` 또는 `comment-route.js` 에서 `CommentController` 의 해당 함수가 실행.
 

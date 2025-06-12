@@ -14,7 +14,7 @@ DELETE | /comments/:commentId | 답글 삭제
 
 <br><br>
 
-## 설명 및 사용법
+## 설명 및 사용 예시
 
 ### 데이터 접근 방식
 

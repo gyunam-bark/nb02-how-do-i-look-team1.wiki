@@ -34,7 +34,7 @@ DELETE | /styles/:styleId | 스타일 삭제
 - POST /styles
 - 예시
 
-```
+```shell
 {
   "nickname": "나현",
   "title": "여름 데일리룩",
@@ -71,7 +71,7 @@ DELETE | /styles/:styleId | 스타일 삭제
 
 - GET /styles
 - 응답 예시
-```
+```shell
 "total": 4,
     "styles": [
         {
@@ -142,7 +142,7 @@ DELETE | /styles/:styleId | 스타일 삭제
 - GET /styles/:styleId
 - 응답 예시
 
-```
+```shell
 {
     "styleId": 6,
     "nickname": "나현",
@@ -209,7 +209,7 @@ DELETE | /styles/:styleId | 스타일 삭제
 - PUT /styles/:styleId
 - Body 예시
 
-```
+```shell
 {
   "nickname": "나현",
   "title": "수정된 여름 데일리룩",
@@ -247,7 +247,7 @@ DELETE | /styles/:styleId | 스타일 삭제
 - DELETE /styles/:styleId
 - Body 예시
 
-```
+```shell
 {
   "password": "pw1234"
 }

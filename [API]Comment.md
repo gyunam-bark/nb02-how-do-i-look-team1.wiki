@@ -20,7 +20,8 @@ DELETE | /comments/:commentId | 답글 삭제
 
 ![code 01](https://github.com/user-attachments/assets/bdd337cb-f668-4796-b41c-b78aebc56ba4)
 
-- 데이터 무결성을 위해 **comment** 는 **curation** 을 통해서만 **style** 정보에 접근 할 수 있도록 합니다.
+- 기능간의 책임을 명확히 구분하고, 데이터 결합도를 낮추기 위해 **style** 비밀번호가 필요하더라도   
+ **comment** 는 **curation** 을 통해서만 **style** 정보에 접근 할 수 있도록 합니다.
 
 <br>
 

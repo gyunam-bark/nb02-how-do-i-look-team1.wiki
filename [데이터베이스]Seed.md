@@ -97,7 +97,7 @@ style | nickname | content | password | trendy | personality | practicality | co
 2 | 리뷰어C | 청자켓 찢어진 데님 조합 최고! | password1234 | 3 | 5 | 4 | 3
 ... | ... | ... | ... | ... | ... | ... | ...
 
-## 3.5 댓글(Comment)
+## 3.5 답글(Comment)
  **- 용도:** 등록된 스타일에 대한 큐레이션 리뷰 데이터
 
  **- 생성 데이터:** 큐레이션별로 1~2개씩, 총 11개

@@ -1,6 +1,16 @@
 ## 설계
 
-![TAG_DESIGN](https://github.com/user-attachments/assets/e94e9e5c-8741-4562-b1ff-8db0220a8e9d)
+```mermaid
+flowchart TD
+    FRONT_END --> ENDPOINT
+    ENDPOINT -->|'/tags'| ROUTER
+    ROUTER --> CONTROLLER
+    CONTROLLER <--> SERVICE
+    SERVICE <--> DATABASE
+    CONTROLLER -->|FAIL| GLOBAL_ERROR_HANDLER
+    GLOBAL_ERROR_HANDLER --> FRONT_END
+    CONTROLLER -->|SUCCESS| FRONT_END
+```
 
 ## 스키마
 ```js

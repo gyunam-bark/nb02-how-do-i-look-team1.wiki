@@ -22,6 +22,7 @@
 ## 미들웨어
 1. [글로벌 에러 핸들러](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4%5D%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%97%90%EB%9F%AC-%ED%95%B8%EB%93%A4%EB%9F%AC)
 2. [DTO](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4%5DDTO)
+3. [비밀번호 해싱](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EB%AF%B8%EB%93%A4%EC%9B%A8%EC%96%B4,-%EC%9C%A0%ED%8B%B8%5D-%EB%B9%84%EB%B0%80%EB%B2%88%ED%98%B8-%ED%95%B4%EC%8B%B1)
 
 ## API
 1. [Style](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5BAPI%5DStyle)

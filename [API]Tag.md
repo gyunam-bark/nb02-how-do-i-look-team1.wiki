@@ -82,19 +82,3 @@ return nameArray;
 API 명세서에 자유롭게 하라고 되어 있었는데, 정작 Response 는 형태를 정해서 받고 있었다.
 
 FE 연동을 예정보다 일찍 할 수 있어서 수정할 시간이 여유로웠어서 다행이다. 다음에는 미리 확인하고 설계해야겠다..
-
-## 코드
-### tag-router.js
-```js
-
-```
-
-### tag-controller.js
-```js
-
-```
-
-### tag-service.js
-```js
-
-```

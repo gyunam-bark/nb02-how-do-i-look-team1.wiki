@@ -53,7 +53,7 @@ return {
 
 근데 FE 를 연동하는 과정에서 tags 를 정상적으로 불러올 수 없다고 에러가 발생했다.
 
-tags 를 가져오는 FE 코드를 확인했더니, 아래와 같이 문자열 배열\(string[]\)로 받아온다는 것을 확인 할 수 있었다.
+tags 를 가져오는 FE 코드를 확인했더니, 아래와 같이 \{ \"tags\"\:\[\"string\"\] \}로 받아온다는 것을 확인 할 수 있었다.
 
 ```typescript
 const getGalleryTags = async () => {
@@ -81,11 +81,9 @@ const getGalleryTags = async () => {
 그리하여 최종적으로 반환 객체의 모습은 아래와 같다.
 
 ```js
-const tagList = await db.tag.findMany();
+const tagList = await TagService.getTagList();
 
-const nameArray = tagList.map((tag) => tag.name);
-
-return nameArray;
+res.status(200).json({ tags: tagList });
 ```
 
 #### 개인메모

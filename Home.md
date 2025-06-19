@@ -5,6 +5,7 @@
 4. [GITHUB - DISCORD Pull Request 연동](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B4%80%EB%A6%AC%5DGITHUB-%E2%80%90-DISCORD-Pull-Request-%EC%97%B0%EB%8F%99)
 5. [API Tester](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B4%80%EB%A6%AC%5DAPI-Tester)
 6. [시행착오](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B4%80%EB%A6%AC%5D%EC%8B%9C%ED%96%89%EC%B0%A9%EC%98%A4)
+7. [발표자료](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%EA%B4%80%EB%A6%AC%5D%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C)
 
 ## 협업규칙
 1. [공통규칙](https://github.com/gyunam-bark/nb02-how-do-i-look-team1/wiki/%5B%ED%98%91%EC%97%85%EA%B7%9C%EC%B9%99%5D%EA%B3%B5%ED%86%B5-%EA%B7%9C%EC%B9%99)
